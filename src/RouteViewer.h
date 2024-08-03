@@ -23,7 +23,7 @@
 #include "TSPWorker.h"
 
 namespace Ui {
-class RouteViewer;
+    class RouteViewer;
 }
 
 class RouteViewer : public QMainWindow {
@@ -33,8 +33,11 @@ public:
     explicit RouteViewer(const RouteResult &result, QWidget *parent = 0);
 
     ~RouteViewer();
+
 public slots:
+
     void copySelectedItem();
+
 private:
     Ui::RouteViewer *_ui;
 };
