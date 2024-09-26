@@ -21,6 +21,8 @@
 #include <QItemSelection>
 #include "System.h"
 #include "TSPWorker.h"
+#include "RouteTableModel.h"
+#include "ImageLoader.h"
 
 namespace Ui {
     class RouteViewer;
@@ -40,4 +42,15 @@ public slots:
 
 private:
     Ui::RouteViewer *_ui;
+
+    void updateSettlementInfo();
+
+    RouteTableModel *_routeModel;
+
+    void setFlag(const Settlement &settlement, QString key, SettlementFlags flag);
+
+    ImageLoader *_iconLoader;
+    ImageLoader *_imageLoader;
+
+    void loadOverviewImage(const QUrl &url);
 };
