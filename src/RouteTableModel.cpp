@@ -17,15 +17,15 @@
 
 #include "RouteTableModel.h"
 
-RouteTableModel::RouteTableModel(QObject *parent, const RouteResult &result) : QAbstractTableModel(parent),
-                                                                               _result(result) { }
+RouteTableModel::RouteTableModel(QObject *parent, const RouteResult &result)
+        : QAbstractTableModel(parent), _result(result), _systemsOnly(false) { }
 
 int RouteTableModel::rowCount(const QModelIndex &) const {
     return (int) _result.route().size();
 }
 
 int RouteTableModel::columnCount(const QModelIndex &) const {
-    return (int) _result.route()[0].size()-2;
+    return (int) _result.route()[0].size() - 2;
 }
 
 QVariant RouteTableModel::data(const QModelIndex &index, int role) const {
@@ -52,13 +52,9 @@ QVariant RouteTableModel::headerData(int section, Qt::Orientation orientation, i
                 case 0:
                     return "System";
                 case 1:
-                    return "Planet";
+                    return _systemsOnly ? "Distance" : "Planet";
                 case 2:
-                    return "Settlement";
-                case 3:
-                    return "Distance";
-                case 4:
-                    return "Total Distance";
+                    return _systemsOnly ? "Cumulative Distance" : "Settlement";
                 default:
                     return "";
             }

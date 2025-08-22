@@ -42,6 +42,11 @@ public:
     QString lastDistance(size_t row) const;
     QString totalDistance(size_t row) const;
 
+    void setSystemsOnly(bool systemsOnly) {
+        _systemsOnly = systemsOnly;
+    }
+
 private:
     RouteResult _result;
+    bool _systemsOnly;
 };
