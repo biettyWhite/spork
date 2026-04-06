@@ -19,6 +19,7 @@
 #include <QApplication>
 #include <QDebug>
 #include "MainWindow.h"
+#include "Theme.h"
 
 Q_DECLARE_METATYPE(RouteResult);
 Q_DECLARE_METATYPE(SystemList);
@@ -35,6 +36,10 @@ int main(int argc, char **argv) {
     qRegisterMetaType<SystemList>();
     qRegisterMetaType<Version>();
     QApplication a(argc, argv);
+
+    Theme::s_defaultPalette = a.palette();
+    Theme::applyTheme();
+
     MainWindow w;
     QIcon icon("://icon512.png");
     w.setWindowIcon(icon);
